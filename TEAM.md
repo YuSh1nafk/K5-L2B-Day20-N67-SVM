@@ -8,7 +8,7 @@
 |---|---|---|
 | … | … | … |
 | … | … | … |
-| entity-solo | Annotator A2 (vòng 1) → kiểm chéo/QA (vòng 2) | clip_086 (overlap), clip_224, clip_227; nháp R-TRK-03, R-TRK-04 |
+| entity-solo | Annotator A2 (vòng 1) → kiểm chéo/QA (vòng 2) | clip_086 (overlap), clip_224, clip_227 |
 | … | … | … |
 | … | … | … |
 
