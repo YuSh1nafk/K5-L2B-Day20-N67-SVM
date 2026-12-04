@@ -15,6 +15,7 @@ __pycache__/
 .ipynb_checkpoints/
 .venv/
 venv/
+.idea
 
 # Hệ điều hành / bí mật
 .DS_Store

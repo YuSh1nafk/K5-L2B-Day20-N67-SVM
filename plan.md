@@ -19,6 +19,30 @@
 - **Mỗi người giữ một bí danh từ v0 đến v1.**
 - Xuất CVAT luôn theo một cách: **Actions → Export task dataset → CVAT for video 1.1**, tắt *Save images*, giải nén và chỉ lấy `annotations.xml` rồi đổi tên.
 
+## 0b. Quy ước khi mỗi người dùng CVAT local
+
+Script so các XML theo tên video nguồn, kích thước, số frame, tên task và **ID task**. Mỗi người làm đúng các điểm sau để bản xuất so được với nhau.
+
+| # | Quy ước | Vì sao |
+|---|---|---|
+| 1 | Mỗi người tạo project trên CVAT của mình, vào **Labels → Raw**, dán **nguyên văn** `cvat/labels.json` từ repo. Không thêm, sửa hay đổi tên nhãn hoặc thuộc tính trên giao diện. | Tên lớp và giá trị thuộc tính phải giống hệt nhau thì mới tính được F1 và kappa. |
+| 2 | Dùng đúng file video TV1 gửi, **giữ tên `clip_086.mp4`**, không nén lại, không cắt, không đổi tên. | Script báo lỗi nếu tên video nguồn, kích thước hoặc số frame lệch nhau. |
+| 3 | Khi tạo task, không chỉnh *Advanced configuration*: không đặt Start/Stop frame, Frame step hay Chunk. Kiểm task có đủ **50 frame (0–49)**. | Số frame phải bằng 50 ở mọi bản xuất. |
+| 4 | Đặt tên task overlap là `N67_clip_086_<bí danh>`, tên task clip riêng là `clip_xxx`. | Script nhận diện clip qua tên task và tên file. |
+| 5 | **ID task overlap phải khác nhau giữa 3 người.** Ngay sau khi tạo task, xem số trên URL `…/tasks/<id>` và báo vào chat nhóm. Thứ tự tạo trên CVAT mới cài: **TV2** tạo task clip_086 trước (id 1), rồi 2 clip riêng. **TV3** tạo 2 clip riêng trước, rồi clip_086 (id 3). **TV4** tạo 2 clip riêng, 1 clip stretch, rồi clip_086 (id 4). **TV5** tạo task team-gold sau cùng và chọn ID khác 1, 3, 4. Nếu vẫn trùng, tạo lại task để có ID mới. **Không sửa ID bằng tay trong XML.** | Script từ chối các bản xuất có cùng ID task. |
+| 6 | Đặt đồng hồ máy đúng giờ Việt Nam. Chỉ tạo task sau giờ bắt đầu phiên. | Thời điểm tạo task trong XML được dùng để kiểm. |
+| 7 | Export: **Actions → Export task dataset → CVAT for video 1.1**, tắt Save images, lấy `annotations.xml` rồi đổi tên thành `N67_<clip>_<bí danh>.xml`. Lưu riêng bản v0 trước khi sửa sang v1. | Đúng định dạng và tên file mà script đọc. |
+| 8 | **Không gửi XML clip_086 cho nhau trong vòng 1.** Gửi thẳng cho TV1 qua tin nhắn riêng. TV1 chỉ commit cả 3 bản v0 khi đủ 3 người. | Giữ tính độc lập cho IAA v0. |
+| 9 | Ở Task 6, TV5 dựng team-gold trên CVAT của mình: tạo task mới với **cùng `clip_086.mp4`**, rồi **Upload annotations** một XML v1. XML của CVAT khác máy vẫn nạp được vì tọa độ tính theo frame. | Không cần dùng chung server. |
+
+**Tránh conflict Git:** mỗi file chỉ có một người được sửa, như bảng dưới. Luôn chạy `git pull --rebase` trước khi commit, và chỉ `git add` đúng file của mình.
+
+| File | Người được sửa |
+|---|---|
+| `guideline_v0.md`, `guideline_v1.md`, `changelog.md`, `cr_form.csv`, `TEAM.md`, `plan.md`, `submission/cvat_export/`, `submission/prelabel/` | TV1 |
+| `edge_cases.csv`, `qc2_sheet.csv`, `iaa_report.md`, `gold_report.md`, `decision.md` | TV5 |
+| XML của mình | gửi cho TV1, không tự commit |
+
 ---
 
 ## TASK 1 · Guideline v0 (20′) ← đang làm
@@ -33,26 +57,24 @@ Làm theo đúng thứ tự dưới đây. Các bước cùng số (ví dụ 1.4
    ```
 3. Đạt khi lệnh không báo thiếu hoặc thừa clip và bảng phân clip giữ nguyên (overlap clip_086).
 
-### Bước 1.2 · Tạo project CVAT (TV5 · CVAT web · 2′)
+### Bước 1.2 · Tạo project CVAT local (TV2, TV3, TV4, TV5 · mỗi người trên máy mình · 2′)
 1. **Projects → + → Create a new project**, tên `N67-Day20`.
 2. Ở **Labels**, chọn tab **Raw** và dán toàn bộ nội dung `cvat/labels.json` → **Done** → **Submit & Open**.
 3. Kiểm có đủ 9 lớp Road v2.0 và không có lớp xe hay người.
 
-### Bước 1.3 · Tạo task (TV5 · CVAT web · 4′)
-Chỉ tạo task **sau giờ bắt đầu phiên**, vì giờ tạo task bị kiểm.
-1. **Tasks → + → Create a new task**, chọn project `N67-Day20`, tải video từ `data\clips\`.
-2. Tạo các task sau:
+### Bước 1.3 · Tạo task (TV2, TV3, TV4 · CVAT local · 4′)
+Chỉ tạo task **sau giờ bắt đầu phiên**. Tạo theo đúng thứ tự ở quy ước số 5 (mục 0b) để ID task overlap không trùng.
 
-   | Tên task | Video | Assignee |
-   |---|---|---|
-   | `N67_clip_086_<bd1>` | clip_086 | TV2 |
-   | `N67_clip_086_<bd2>` | clip_086 | TV3 |
-   | `N67_clip_086_<bd3>` | clip_086 | TV4 |
-   | `clip_002`, `clip_152` | tương ứng | TV2 |
-   | `clip_224`, `clip_227` | tương ứng | TV3 |
-   | `clip_308`, `clip_357` | tương ứng | TV4 |
+| Người | Thứ tự tạo task | ID task overlap dự kiến |
+|---|---|---|
+| TV2 | `N67_clip_086_<bd1>` → `clip_002` → `clip_152` | 1 |
+| TV3 | `clip_224` → `clip_227` → `N67_clip_086_<bd2>` | 3 |
+| TV4 | `clip_308` → `clip_357` → `clip_289` (stretch) → `N67_clip_086_<bd3>` | 4 |
 
-3. Mở thử một task và kiểm đủ **50 frame** (frame 0–49).
+Sau khi tạo xong:
+1. Mở task và kiểm đủ **50 frame** (frame 0–49).
+2. Báo ID task overlap (số trên URL) vào chat nhóm.
+3. TV5 tạo sẵn project để dùng cho team-gold ở Task 6.
 
 ### Bước 1.4 · Xem clip và đếm lớp (6′, song song)
 - **1.4a · TV2, TV3, TV4:** mở task clip riêng của mình trong CVAT, chỉ xem, chưa gán. Đếm từng lớp Road v2.0 xuất hiện (số đối tượng, khoảng frame). Ghi các frame khó: đèn đổi màu, bị che, vạch mờ, đêm.
@@ -103,13 +125,15 @@ TV1 sửa theo góp ý. **Chỉ TV1 ghi vào file guideline.**
    ```
    Trước khi commit, kiểm danh sách không có video hay ảnh.
 
-**Xong Task 1 khi có:** `guideline_v0.md` + `.pdf` · `edge_cases.csv` ≥ 3 dòng · project và 9 task CVAT · `TEAM.md` đủ 5 người.
+**Xong Task 1 khi có:** `guideline_v0.md` + `.pdf` · `edge_cases.csv` ≥ 3 dòng · TV2–TV4 có đủ task trên CVAT local, 3 ID task overlap khác nhau · `TEAM.md` đủ 5 người.
 
 ---
 
 ## Các task tiếp theo (làm theo thứ tự)
 
 ### TASK 2 · Pre-label (20′)
+> **Cập nhật:** nhóm không có nguồn pre-label, nên TV2–TV4 gán tay toàn bộ. TV1 **hỏi Coach cách nộp** `prelabel_report.md` và `prelabel/`, rồi ghi câu trả lời của Coach vào báo cáo. Lệnh `session verify` vẫn đòi đúng 2 XML trong `prelabel/`. **Không tự tạo XML pre-label giả.** Các bước dưới đây chỉ áp dụng nếu Coach cấp nguồn.
+
 1. **TV1** nhận XML pre-label từ Coach, chọn **một** clip riêng có pre-label, rồi lưu bản gốc thành `submission/prelabel/N67_<clip>_model.xml`.
 2. **Annotator phụ trách clip đó · CVAT:** mở task của clip → **Actions → Upload annotations** → *CVAT for video 1.1* → chọn XML gốc.
 3. Review tối đa **10 track đầu theo ID**: giữ nguyên (accept), sửa (edit) hoặc xóa (delete). Thêm track bị bỏ sót (missed) trong phần đã xem. Ghi lại các ID đã review, lấy theo **XML gốc**.
@@ -145,7 +169,7 @@ TV1 sửa theo góp ý. **Chỉ TV1 ghi vào file guideline.**
 ### TASK 6 · Round 2 + QA (25′)
 1. **A1, A2, A3:** sửa bản overlap của mình theo v1, trong cùng task và với cùng bí danh. Export vào `submission/cvat_export/v1/N67_clip_086_<bí danh>.xml`.
 2. **A1, A2, A3:** hoàn thiện 2 clip riêng. Export mỗi clip **một** XML vào `submission/cvat_export/v1/N67_<clip>_<bí danh>.xml`.
-3. **Đổi vai kiểm chéo.** TV5 tạo task mới `N67_clip_086_team-gold` (đủ 50 frame), **Upload annotations** một bản v1, đối chiếu với các bản v1 còn lại và sửa theo rule. Ghi bất đồng quan trọng vào `edge_cases.csv`. Export thành `submission/cvat_export/v1/N67_clip_086_team-gold.xml`.
+3. **Đổi vai kiểm chéo.** TV5 tạo task mới `N67_clip_086_team-gold` trên CVAT local của mình, dùng cùng file `clip_086.mp4`, đủ 50 frame, ID khác 3 task overlap, **Upload annotations** một bản v1, đối chiếu với các bản v1 còn lại và sửa theo rule. Ghi bất đồng quan trọng vào `edge_cases.csv`. Export thành `submission/cvat_export/v1/N67_clip_086_team-gold.xml`.
 4. **QA (người kiểm không phải người gán):** kiểm **≥ 60 nhãn** trên 7 clip bắt buộc. Với clip_086, lấy nhãn từ team-gold. Ghi vào `submission/qc2_sheet.csv`. Dòng lỗi phải có `qc_code`, `severity` và `rule_id`.
 5. **TV5** chạy:
    ```powershell
