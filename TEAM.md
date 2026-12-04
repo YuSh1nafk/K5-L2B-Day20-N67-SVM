@@ -6,7 +6,7 @@
 
 | Tài khoản GitHub | Vai vòng 1 → vòng 2 | Phần việc hoặc tệp phụ trách |
 |---|---|---|
-| … | … | … |
+| YuSh1nafk | Leader | Tạo guideline, chia việc, duyệt cvat clip_087 |
 | … | … | … |
 | entity-solo | Annotator A2 (vòng 1) → kiểm chéo/QA (vòng 2) | clip_086 (overlap), clip_224, clip_227 |
 | … | … | … |
