@@ -1,1 +1,4 @@
 ec_id,clip,frame,description,choices,triage,rule_id,cr_id,status
+EC-01,clip_086,18-24,Vạch làn trắng nét đứt mờ và lóa đèn ban đêm; chỉ thấy từng đoạn,gán lane khi thấy ≥ 40 px | bỏ đoạn đứt quãng,,R-TRK-04,,open
+EC-02,clip_086,36-48,Mép vỉa hè bên phải bị xe máy đỗ che kín nhiều đoạn,giữ một track với outside ngắn | tách nhiều track,,R-TRK-02,,open
+EC-03,clip_002,0-25,Đèn tín hiệu dưới cầu vượt nhìn nghiêng; không rõ ô nào sáng,gán color=unknown | không gán đèn,,R-LIGHT-01,,open
