@@ -1,9 +1,9 @@
 ec_id,clip,frame,description,choices,triage,rule_id,cr_id,status
-EC-01,clip_086,18-24,Vạch làn trắng nét đứt mờ và lóa đèn ban đêm; chỉ thấy từng đoạn,gán lane khi thấy ≥ 40 px | bỏ đoạn đứt quãng,B,R-TRK-04,CR-N67-02,open
-EC-02,clip_086,36-48,Mép vỉa hè bên phải bị xe máy đỗ che kín nhiều đoạn,giữ một track với outside ngắn | tách nhiều track,B,R-TRK-02,CR-N67-03,open
+EC-01,clip_086,18-24,Vạch làn trắng nét đứt mờ và lóa đèn ban đêm; chỉ thấy từng đoạn,gán lane khi thấy ≥ 40 px | bỏ đoạn đứt quãng,B,R-TRK-04,CR-N67-02,đã xử lý v1
+EC-02,clip_086,36-48,Mép vỉa hè bên phải bị xe máy đỗ che kín nhiều đoạn,giữ một track với outside ngắn | tách nhiều track,B,R-TRK-02,CR-N67-03,đã xử lý v1
 EC-03,clip_002,0-25,Đèn tín hiệu dưới cầu vượt nhìn nghiêng; không rõ ô nào sáng,gán color=unknown | không gán đèn,B,R-LIGHT-01,,open
-EC-04,clip_086,0-49,"Vạch liền bên trái (x 166-588 px) ban đêm: Duc, binh gán yellow; hoa gán white. κ lane.color = 0,00; α = 0,247",yellow | white | other,B,R-LANE-01,CR-N67-01,open
-EC-05,clip_086,0-48,"Biển #4 (10×6 px, cạnh ngắn < 10 px) được Duc, binh gán; hoa không gán. check_tracks báo nhảy 31-51 px ở f45-f48",gán | không gán,A,R-TRK-04,,open
-EC-06,clip_086,0-40,"Biển #3 (38×25 px) ở xa: Duc, binh gán; hoa không gán. F1 traffic_sign Duc ↔ hoa = 0,50",gán | không gán,B,R-TRK-04,CR-N67-02,open
-EC-07,clip_086,0-49,"Vỉa hè trái (x 0-42 px, sát ngưỡng 40 px) chỉ hoa gán → 42 FP, F1 road_curb 0,69",gán | không gán,B,R-TRK-04,CR-N67-02,open
-EC-08,clip_086,1-2; 23-25; 41,"hoa để trống curb f1-f2, lane f23-f25, curb f41 rồi quay lại cùng ID, không bật occluded (3 ứng viên QCV-24); binh tách vỉa hè phải thành 2 track f0-f40 và f39-f49 (1 ID switch)",outside khi bị che | giữ hình + occluded,B,R-TRK-02,CR-N67-03,open
+EC-04,clip_086,0-49,"Vạch liền bên trái (x 166-588 px) ban đêm: Duc, binh gán yellow; hoa gán white. κ lane.color = 0,00; α = 0,247",yellow | white | other,B,R-LANE-01,CR-N67-01,đã xử lý v1
+EC-05,clip_086,0-48,"Biển #4 (10×6 px, cạnh ngắn < 10 px) được Duc, binh gán; hoa không gán. check_tracks báo nhảy 31-51 px ở f45-f48",gán | không gán,A,R-TRK-04,,đã xử lý v1
+EC-06,clip_086,0-40,"Biển #3 (38×25 px) ở xa: Duc, binh gán; hoa không gán. F1 traffic_sign Duc ↔ hoa = 0,50",gán | không gán,B,R-TRK-04,CR-N67-02,đã xử lý v1
+EC-07,clip_086,0-49,"Vỉa hè trái (x 0-42 px, sát ngưỡng 40 px) chỉ hoa gán → 42 FP, F1 road_curb 0,69",gán | không gán,B,R-TRK-04,CR-N67-02,đã xử lý v1
+EC-08,clip_086,1-2; 23-25; 41,"hoa để trống curb f1-f2, lane f23-f25, curb f41 rồi quay lại cùng ID, không bật occluded (3 ứng viên QCV-24); binh tách vỉa hè phải thành 2 track f0-f40 và f39-f49 (1 ID switch)",outside khi bị che | giữ hình + occluded,B,R-TRK-02,CR-N67-03,đã xử lý v1
