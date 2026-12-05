@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <annotations>
   <version>1.1</version>
   <meta>
@@ -7,26 +7,19 @@
       <size>50</size>
       <mode>interpolation</mode>
       <overlap>0</overlap>
-      <bugtracker></bugtracker>
       <created>2026-12-04 08:26:06.330426+00:00</created>
       <updated>2026-12-04 10:43:26.425797+00:00</updated>
       <subset>default</subset>
       <start_frame>0</start_frame>
       <stop_frame>49</stop_frame>
-      <frame_filter></frame_filter>
+      <frame_filter />
       <segments>
         <segment>
           <id>32</id>
           <start>0</start>
           <stop>49</stop>
-          <url>http://localhost:8080/api/jobs/32/dataset/export/api/jobs/32</url>
-        </segment>
+          </segment>
       </segments>
-      <owner>
-        <username>hoa1903</username>
-        <email>hoa76lqd@gmail.com</email>
-      </owner>
-      <assignee></assignee>
       <labels>
         <label>
           <name>lane</name>
