@@ -25,6 +25,12 @@ Nếu Coach thu trong repo, sao chép mẫu vào `submission/exit_ticket_retro.m
 2. Khó nhất là **R-TRK-04** (CR-N67-02). Đã nâng ngưỡng 10 → 12 px cho rectangle và 40 → 100 px cho polyline, nhưng road_curb gần như không đổi: F1 0,69 → 0,70 và vẫn 42 FP. Nguyên nhân là vỉa hè trái clip_086 f0–f49 (x 0–42 px) vẫn được hai người xử lý khác nhau. QC còn tìm thấy 17/17 lỗi chính thuộc quy tắc này, ví dụ clip_002 đèn #12 chỉ rộng 5–6 px ở f18 và f45. Có ngưỡng rồi nhưng người gán vẫn ước lượng bằng mắt; v2 cần thêm bước đo và ảnh ví dụ.
 3. **↻ Rework.** Mẫu QC 80 nhãn trên 5/7 clip: 0 lỗi nặng, 17 lỗi chính = 21,2% > ngưỡng 5%, 0 lỗi nhẹ. Ngoài ra còn 11/80 nhãn lane sai hoặc trùng position theo R-LANE-01 (clip_357 f32–f44, clip_308). Như vậy 28/80 nhãn có vấn đề đều liên quan đến hai quy tắc đã viết (R-TRK-04, R-LANE-01), nên phải sửa cách diễn đạt trong guideline trước khi gán lại.
 
+### entity-solo · TV3 Annotator A2
+
+1. Theo báo cáo hiện tại của nhóm, κ `lane.color` trên `clip_086` của cặp Đức ↔ Hoa thay đổi từ **0,00 ở v0 lên 1,00 ở v1**. Báo cáo này chưa tính bản v1 của mình, nên số liệu cần cập nhật sau khi nhóm nhận XML.
+2. Mình thấy khó nhất là **R-TRK-02**, xử lý vỉa hè bị che. Ở `clip_224` khoảng frame 17–19, vỉa hè bên trái bị xe buýt che và nằm sát mép ảnh; mình phải phân biệt khi nào giữ track với `occluded` và khi nào đặt `outside`. Trường hợp này bị che lâu nên track được đặt `outside` từ frame 19.
+3. Nhóm hiện quyết định **↻ Rework**: mẫu QC có **80 nhãn trên 5/7 clip**, trong đó **17 lỗi chính (21,2%)**, vượt ngưỡng 5%. Phiếu hiện chưa có mẫu của `clip_224` và `clip_227`, nên kết quả cần cập nhật sau khi kiểm thêm.
+
 ## Retro nhóm (3 điểm)
 
 1. Bước nào trong quy trình nhóm muốn giữ lại? Vì sao?
