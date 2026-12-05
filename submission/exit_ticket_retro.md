@@ -8,6 +8,12 @@ Nếu Coach thu trong repo, sao chép mẫu vào `submission/exit_ticket_retro.m
 2. Quy tắc hoặc ca biên nào khó xử lý nhất? Ghi Rule ID hoặc CR ID và một clip/frame minh họa.
 3. Nhóm quyết định Release, Hold hay Rework? Dẫn cỡ mẫu và số liệu QC giải thích quyết định.
 
+### letuananhcntt05-star · TV5 Reviewer / QA
+
+1. κ lane.color trên clip_086 (cặp Duc ↔ hoa) thay đổi rõ nhất: **0,00 → 1,00**; α lane.color −0,345 → 1,000. Nguyên nhân là quy tắc mới R-LANE-01 (CR-N67-01) thống nhất cách chọn màu vạch ban đêm. F1 gộp cùng cặp tăng 0,74 → 0,86.
+2. Khó nhất là **R-TRK-04** (ngưỡng bắt đầu track, CR-N67-02): biển và đèn ở xa nằm sát ngưỡng 12 px nên người gán vẫn vẽ khi còn quá nhỏ. Ví dụ clip_002 đèn #12 chỉ rộng 5–6 px ở f18 và f45 mà vẫn được gán. Cả 17/17 lỗi chính trong phiếu QC đều thuộc quy tắc này.
+3. **↻ Rework.** Mẫu QC 80 nhãn trên 5/7 clip (16 nhãn mỗi clip, clip_086 lấy từ team-gold): 0 lỗi nặng, 17 lỗi chính = 21,2% > ngưỡng 5%, 0 lỗi nhẹ. Thêm 11/80 nhãn lane sai hoặc trùng position theo R-LANE-01 (clip_357, clip_308).
+
 ## Retro nhóm (3 điểm)
 
 1. Bước nào trong quy trình nhóm muốn giữ lại? Vì sao?
